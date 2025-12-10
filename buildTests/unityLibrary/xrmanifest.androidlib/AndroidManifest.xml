@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.UnityTechnologies.XR.Manifest">
+  <application>
+    <activity android:name="com.unity3d.player.UnityPlayerGameActivity" android:exported="true">
+      <meta-data android:name="com.oculus.vr.focusaware" android:value="true" />
+      <property android:name="android.window.PROPERTY_XR_ACTIVITY_START_MODE" android:value="XR_ACTIVITY_START_MODE_FULL_SPACE_UNMANAGED" />
+    </activity>
+    <meta-data android:name="com.oculus.supportedDevices" android:value="quest|quest2|cambria|eureka|quest3s" />
+    <uses-native-library android:name="libopenxr.google.so" android:required="false" />
+  </application>
+  <uses-feature android:name="android.hardware.vr.headtracking" android:required="true" android:version="1" />
+  <uses-feature android:name="oculus.software.eye_tracking" android:required="true" />
+  <uses-permission android:name="com.oculus.permission.EYE_TRACKING" />
+  <uses-permission android:name="org.khronos.openxr.permission.OPENXR" />
+  <uses-permission android:name="android.permission.HAND_TRACKING" />
+  <uses-feature android:name="android.hardware.xr.input.controller" />
+  <uses-feature android:name="android.software.xr.api.openxr" android:version="0x00010001" />
+  <queries>
+    <provider android:authorities="org.khronos.openxr.runtime_broker;org.khronos.openxr.system_runtime_broker" />
+  </queries>
+</manifest>
